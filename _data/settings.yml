@@ -1,0 +1,35 @@
+# Edited through Pages CMS: Settings. Leave a value blank and that thing just doesn't show.
+name: Your Name, Ph.D.
+short_name: Your Name
+title_line: Professor, Department of Something · Example University
+affiliations:
+  - role: Professor
+    name: Department of Something
+    url: https://www.example.edu/department
+  - name: Example University
+    url: https://www.example.edu/
+tagline: One short line about what you work on.
+pronouns:
+photo:
+email: you@example.edu
+office:
+phone:
+cv_pdf: /files/cv.pdf
+orcid:
+orcid_qr:
+# For search engines (the "Person" card on the home page). Optional.
+job_title: Professor
+employer: Example University
+employer_url: https://www.example.edu/
+honorific_suffix: Ph.D.
+# Short prefix for BibTeX keys in /publications.bib, e.g. your surname in lower case.
+bib_key_prefix: yourname
+links:
+  - label: Google Scholar
+    url: https://scholar.google.com/
+  - label: ORCID
+    url: https://orcid.org/
+  - label: LinkedIn
+    url: https://www.linkedin.com/
+  - label: GitHub
+    url: https://github.com/

@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="wrap page">
+  <header class="page__head">
+    <h1>{{ page.title | escape }}</h1>
+    {%- assign intro_len = page.intro | append: "" | size -%}
+    {%- if intro_len > 0 %}<p class="lede">{{ page.intro | escape }}</p>{% endif %}
+    <p class="cv__actions"><a class="btn btn--ghost" href="{{ '/publications.bib' | relative_url }}" download>Download BibTeX</a> <button class="btn btn--ghost js-expand-all" type="button" hidden>Expand all</button></p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#books">Books &amp; chapters</a><a href="#journals">Journals</a><a href="#games">Games &amp; simulations</a><a href="#creative">Creative works</a><a href="#conference">Conference papers</a><a href="#abstracts">Abstracts &amp; talks</a><a href="#invited">Invited</a><a href="#reports">Reports</a><a href="#press">Popular press</a><a href="#news">News</a>
+    </nav>
+  </header>
+  <div class="prose">{{ content }}</div>
+
+  {% include pub-list.html type="book_or_chapter" label="Peer-reviewed books and chapters" id="books" %}
+  {% include pub-list.html type="journal" label="Peer-reviewed journal papers" id="journals" %}
+  {% include pub-list.html type="game_or_simulation" label="Shipped and published games and simulations" id="games" %}
+  {% include pub-list.html type="creative_work" label="Additional creative works" id="creative" %}
+  {% include pub-list.html type="conference_paper" label="Peer-reviewed conference papers and extended abstracts" id="conference" %}
+  {% include pub-list.html type="peer_reviewed_abstract_or_talk" label="Peer-reviewed abstracts, talks, panels, posters, and workshops" id="abstracts" %}
+  {% include pub-list.html type="invited_talk" label="Invited abstracts, talks, panels, posters, and workshops" id="invited" %}
+  {% include pub-list.html type="sponsor_reviewed_report" label="Sponsor-reviewed articles and technical reports" id="reports" %}
+
+  {% include press-list.html kind="popular_press" label="Popular press" id="press" %}
+  {% include press-list.html kind="news" label="News and press releases" id="news" %}
+</section>

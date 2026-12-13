@@ -1,0 +1,37 @@
+# ------------------------------------------------------------------
+#  The groupings your CV uses. The CV, Teaching and Service pages read
+#  these lists to decide which headings to print and in what order.
+#
+#  IMPORTANT: Pages CMS can't read this file. Each list below also
+#  appears as a drop-down in .pages.yml (search for the comment
+#  "keep in step with _data/cv_config.yml"). When you rename, add or
+#  remove a value here, make the same change there, or new items will
+#  be saved with a value no heading matches (they'd silently not show).
+# ------------------------------------------------------------------
+
+# CV 1. Career history: one table per group, in this order.
+position_groups: [Faculty, Administration, Industry]
+
+# CV 4. Funding: one table per period, in this order. Use any labels you like,
+# e.g. ["Current institution", "Previous institution"] or ["Post-tenure", "Pre-tenure"].
+grant_periods: ["Current institution", "Previous institution"]
+
+# CV 6 and the Teaching page: courses are grouped by institution, in this order.
+institutions: ["Example University", "Previous University"]
+
+# CV 8 and the Service page: one list per scope, in this order.
+#   name:   the value saved with each service item (must match .pages.yml)
+#   anchor: optional; gives the heading an id and adds it to the page's jump links
+#   jump:   the jump-link text (defaults to the name)
+#   summary: true puts this scope at the top of the Service page under its own heading
+#            (and keeps it out of the main list there; the CV still prints it in order)
+service_scopes:
+  - { name: "Institution – Leadership Summary", summary: true, anchor: institution, jump: "Institution" }
+  - { name: "Institution – University" }
+  - { name: "Institution – College" }
+  - { name: "Institution – Department" }
+  - { name: "Institution – Student Organizations" }
+  - { name: "Community", anchor: community, jump: "Community" }
+  - { name: "Field – Professional Organizations", anchor: field, jump: "The field" }
+  - { name: "Field – Reviewing" }
+  - { name: "Field – Conferences and Events" }

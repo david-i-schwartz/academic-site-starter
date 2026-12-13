@@ -1,0 +1,32 @@
+# CV 4. Funding. period must be one of grant_periods in _data/cv_config.yml.
+# The summary table is typed by hand; it is not calculated from the grants.
+legend: PI=Principal Investigator | Co-PI=Co-Principal Investigator | KP=Key/Senior Personnel
+summary:
+- location: Example University
+  funding_k: 500
+  career_total_k: 650
+- location: Previous University
+  funding_k: 150
+  career_total_k: 650
+grants:
+- period: Current institution
+  years: 2024–2027
+  title: Example Research Grant
+  sponsor: Example Foundation
+  role: PI
+  amount_k: '400'
+  notes: ''
+- period: Current institution
+  years: '2023'
+  title: Example Seed Grant
+  sponsor: Example University
+  role: Co-PI
+  amount_k: '100'
+  notes: ''
+- period: Previous institution
+  years: 2012–2014
+  title: Example Earlier Grant
+  sponsor: Example Agency
+  role: KP
+  amount_k: '150'
+  notes: ''

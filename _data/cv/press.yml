@@ -1,0 +1,14 @@
+# CV 5. Press. kind: news (written about you) or popular_press (written by you).
+- kind: popular_press
+  number: 1
+  year: '2024'
+  title_or_citation: 'Doe, J. A. (2024). An Example Op-Ed for a General Audience.'
+  outlet: Example Magazine
+  url: https://example.org/op-ed
+- kind: news
+  number: 1
+  year: '2025'
+  title_or_citation: Example University Researcher Wins Example Award
+  outlet: Example University News
+  author: A. Reporter
+  url: https://example.org/news

@@ -1,0 +1,25 @@
+# CV 1. Career history. group must be one of position_groups in _data/cv_config.yml.
+- group: Faculty
+  years: 2022–present
+  title: Professor
+  unit: Department of Something
+  organization: Example University
+  location: City, State
+- group: Faculty
+  years: '2016–2022'
+  title: Associate Professor
+  unit: Department of Something
+  organization: Example University
+  location: City, State
+- group: Administration
+  years: '2019–2024'
+  title: Department Chair
+  unit: Department of Something
+  organization: Example University
+  location: City, State
+- group: Industry
+  years: '2010–2016'
+  title: Senior Engineer
+  unit: ''
+  organization: Example Company
+  location: City, State

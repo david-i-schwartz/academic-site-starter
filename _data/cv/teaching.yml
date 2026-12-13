@@ -1,0 +1,35 @@
+# CV 6. Teaching. institution must be one of institutions in _data/cv_config.yml.
+terminology_notes:
+- 'Terms: F = Fall, S = Spring, e.g. F24 = Fall 2024'
+terminology:
+- code: ABC
+  meaning: Department of Something course prefix
+  institution: Example University
+course_development:
+- institution: Example University
+  course: ABC 101
+  years: 2023–present
+  description: Designed a new introductory course; describe what you built and why.
+courses_taught:
+- institution: Example University
+  course: ABC 101
+  title: Introduction to Something
+  terms: F23–F25
+- institution: Example University
+  course: ABC 501
+  title: Graduate Seminar in Something
+  terms: S24, S25
+- institution: Previous University
+  course: XYZ 200
+  title: Intermediate Something (as a teaching fellow)
+  terms: F08
+courses_by_term:
+- institution: Example University
+  term: F25
+  courses: ABC 101
+- institution: Example University
+  term: S25
+  courses: ABC 501
+- institution: Previous University
+  term: F08
+  courses: XYZ 200

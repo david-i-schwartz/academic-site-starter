@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{%- comment -%}
+  Service & Leadership page. Headings and their order come from
+  _data/cv_config.yml (service_scopes). A scope marked summary: true prints
+  first, under its own heading; the rest follow in order.
+{%- endcomment -%}
+{%- assign admin = site.data.cv.administration -%}
+{%- include cv-new.html -%}
+{%- assign svc = all_service -%}
+{%- assign lead_projects = site.projects | where: "area", "leadership" | sort: "order" -%}
+{%- assign scopes = site.data.cv_config.service_scopes -%}
+<section class="wrap page">
+  <header class="page__head">
+    <h1>{{ page.title | escape }}</h1>
+    {%- assign intro_len = page.intro | append: "" | size -%}
+    {%- if intro_len > 0 %}<p class="lede">{{ page.intro | escape }}</p>{% endif %}
+    <nav class="jump" aria-label="On this page"><a href="#roles">Leadership roles</a>
+      {%- for sc in scopes -%}
+        {%- if sc.anchor -%}
+          {%- assign rows = svc | where: "scope", sc.name -%}
+          {%- if rows.size > 0 %}<a href="#{{ sc.anchor | escape }}">{{ sc.jump | default: sc.name | escape }}</a>{% endif -%}
+        {%- endif -%}
+      {%- endfor %}</nav>
+  </header>
+  <div class="prose">{{ content }}</div>
+
+  {%- if lead_projects.size > 0 %}
+  <h2>Leadership projects</h2>
+  <ul class="cards cards--tight">{% for p in lead_projects %}{% include project-card.html project=p %}{% endfor %}</ul>
+  {%- endif %}
+
+  {%- if admin.size > 0 %}
+  <h2 id="roles">Leadership roles and what came of them</h2>
+  {%- for a in admin %}
+  <h3>{{ a.role | remove_first: "As " | escape }} <span class="soft">{{ a.years | escape }}</span></h3>
+  <ul class="bullets">
+    {%- for h in a.highlights %}<li>{{ h | escape }}</li>{% endfor %}
+  </ul>
+  {%- endfor %}
+  {%- endif %}
+
+  {%- for sc in scopes -%}
+    {%- if sc.summary -%}
+      {%- assign rows = svc | where: "scope", sc.name -%}
+      {%- if rows.size > 0 %}
+  <h2{% if sc.anchor %} id="{{ sc.anchor | escape }}"{% endif %}>{{ sc.name | replace: " – ", ": " | escape }}</h2>
+  <ul class="list list--dated" data-preview="5">
+    {%- for r in rows %}{% include service-item.html r=r %}{% endfor %}
+  </ul>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor %}
+
+  {%- for sc in scopes -%}
+    {%- unless sc.summary -%}
+      {%- assign rows = svc | where: "scope", sc.name -%}
+      {%- if rows.size > 0 %}
+  <h2{% if sc.anchor %} id="{{ sc.anchor | escape }}"{% endif %}>{{ sc.name | replace: " – ", ": " | escape }}</h2>
+  <ul class="list list--dated" data-preview="5">
+    {%- for r in rows %}
+    {% include service-item.html r=r %}
+    {%- endfor %}
+  </ul>
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endfor %}
+</section>

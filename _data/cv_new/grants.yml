@@ -1,0 +1,5 @@
+# New items added through the "Add ·" forms in Pages CMS. The site shows them
+# above the numbered entries of the matching CV list. Fold them into the main
+# list in _data/cv/ now and then with _tools/fold_in.py (see docs/GUIDE.md).
+# An empty list is correct: [] means nothing new.
+[]

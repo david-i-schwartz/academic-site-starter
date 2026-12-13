@@ -1,0 +1,13 @@
+# CV 2. Education.
+- year: '2010'
+  degree: PhD
+  field: Your Field
+  focus: Dissertation
+  institution: Previous University
+  location: City, State
+- year: '2005'
+  degree: BS
+  field: Your Field
+  focus: ''
+  institution: Another University
+  location: City, State

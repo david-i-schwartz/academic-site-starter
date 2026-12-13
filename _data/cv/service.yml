@@ -1,0 +1,26 @@
+# CV 8. Service. scope must be one of service_scopes in _data/cv_config.yml.
+- scope: Institution – Leadership Summary
+  years: 2019–2024
+  role: Chair
+  organization: Department of Something
+  notes: ''
+- scope: Institution – University
+  years: 2023–present
+  role: Member
+  organization: University Curriculum Committee
+  notes: ''
+- scope: Institution – Department
+  years: 2020–2022
+  role: Chair
+  organization: Faculty Search Committee
+  notes: ''
+- scope: Community
+  years: '2024'
+  role: Volunteer
+  organization: Local Science Fair
+  notes: judge
+- scope: Field – Reviewing
+  years: 2018–present
+  role: Reviewer
+  organization: Journal of Examples
+  notes: ''

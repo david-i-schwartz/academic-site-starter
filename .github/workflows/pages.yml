@@ -1,0 +1,57 @@
+# Builds and publishes the site with Jekyll on every save to main.
+# Needs: repo Settings -> Pages -> Source: GitHub Actions.
+name: Build and publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: the build job can only read the repo; only the deploy
+# job can publish to Pages.
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Skipped in the starter template itself; runs in every site made from it.
+    if: ${{ !github.event.repository.is_template }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read     # configure-pages reads the Pages settings; it can't publish
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Make publications.bib from the publication data
+        continue-on-error: true   # never block a build over the BibTeX file
+        run: |
+          python3 -m pip install --quiet --break-system-packages pyyaml
+          python3 _tools/make_bib.py _data/cv/publications.yml _data/cv/orcid_types.yml publications.bib
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+        with:
+          source: ./
+          destination: ./_site
+      - name: Make the CV PDF from the built CV page
+        continue-on-error: true   # never block a build over the PDF; the committed copy stays as the fallback
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" _site
+          bash _tools/make_cv_pdf.sh _site
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

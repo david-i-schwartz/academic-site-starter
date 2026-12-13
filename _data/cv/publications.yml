@@ -1,0 +1,40 @@
+# CV 5. Publications. type is one of the keys in orcid_types.yml.
+# number counts within its type (highest = newest). citation is what the site
+# shows; title, authors and venue feed the BibTeX/ORCID export.
+- type: journal
+  number: 2
+  year: '2025'
+  citation: 'Doe, J. A.; Roe, R. (2025). An Example Journal Paper. Journal of Examples, 12(3), 45–67.'
+  link: https://example.org/paper-2
+  title: An Example Journal Paper
+  authors: Doe, J. A.; Roe, R.
+  venue: Journal of Examples
+- type: journal
+  number: 1
+  year: '2020'
+  citation: 'Doe, J. A. (2020). An Earlier Journal Paper. Journal of Examples, 7(1), 1–20.'
+  title: An Earlier Journal Paper
+  authors: Doe, J. A.
+  venue: Journal of Examples
+- type: book_or_chapter
+  number: 1
+  year: '2022'
+  citation: 'Doe, J. A. (2022). An Example Chapter. In R. Editor (Ed.), Example Handbook (pp. 10–30). Example Press.'
+  title: An Example Chapter
+  authors: Doe, J. A.
+  venue: Example Handbook
+- type: conference_paper
+  number: 1
+  year: '2024'
+  citation: 'Doe, J. A.; Student, S. (2024). An Example Conference Paper. Proceedings of the Example Conference, 100–110.'
+  link: https://example.org/conf-paper
+  title: An Example Conference Paper
+  authors: Doe, J. A.; Student, S.
+  venue: Proceedings of the Example Conference
+- type: invited_talk
+  number: 1
+  year: '2023'
+  citation: 'Doe, J. A. (2023). An Example Keynote. Example Symposium, City, State.'
+  title: An Example Keynote
+  authors: Doe, J. A.
+  venue: Example Symposium

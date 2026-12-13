@@ -1,0 +1,143 @@
+---
+layout: default
+---
+{%- assign s = site.data.settings -%}
+{%- assign cv = site.data.cv -%}
+{%- include cv-new.html -%}
+{%- assign cfg = site.data.cv_config -%}
+{%- assign groups = cfg.position_groups -%}
+{%- assign periods = cfg.grant_periods -%}
+{%- include safe-url.html url=s.cv_pdf -%}
+{%- assign pdf = s.cv_pdf | append: "" -%}
+{%- assign pdf_1 = pdf | slice: 0, 1 -%}
+<section class="wrap page cv">
+  <header class="page__head">
+    {%- assign oid = s.orcid | append: "" | strip -%}
+    {%- assign oqr = s.orcid_qr | append: "" | strip -%}
+    {%- if oid != "" and oqr != "" %}
+    <img class="cv__qr" src="{{ oqr | relative_url | escape }}" alt="QR code for https://orcid.org/{{ oid | escape }}" width="96" height="96">
+    {%- endif %}
+    <h1>Curriculum Vitae</h1>
+    <p class="lede">{{ s.name | escape }} · {{ s.title_line | escape }}</p>
+    {%- if oid != "" %}
+    <p class="cv__orcid">{% include orcid-id.html id=oid %}</p>
+    {%- endif %}
+    <p class="cv__actions">
+      {%- if pdf_1 == "/" %}<a class="btn" href="{{ pdf | relative_url | escape }}">Download PDF</a>{% elsif safe_url != "" %}<a class="btn" href="{{ safe_url | escape }}">Download PDF</a>{% endif %}
+      <button class="btn btn--ghost js-print" type="button" hidden>Print this page</button>
+      <button class="btn btn--ghost js-expand-all" type="button" hidden>Expand all</button>
+    </p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#career">Career</a><a href="#education">Education</a><a href="#admin">Administration</a><a href="#funding">Funding</a><a href="#scholarship">Scholarship</a><a href="#teaching">Teaching</a><a href="#theses">Students</a><a href="#service">Service</a><a href="#awards">Awards</a>
+    </nav>
+  </header>
+  <div class="prose">{{ content }}</div>
+
+  <h2 id="career">1. Career history</h2>
+  {%- for g in groups -%}
+    {%- assign rows = cv.positions | where: "group", g -%}
+    {%- if rows.size > 0 %}
+  <h3>{{ g | escape }}</h3>
+  <table class="tbl tbl--cv">
+    <thead><tr><th scope="col">Years</th><th scope="col">Position</th><th scope="col">Organization</th></tr></thead>
+    <tbody>
+      {%- for r in rows %}
+      <tr><td class="nowrap">{{ r.years | escape }}</td><td><strong>{{ r.title | escape }}</strong>{% assign ul = r.unit | append: "" | size %}{% if ul > 0 %}, {{ r.unit | escape }}{% endif %}</td><td>{{ r.organization | escape }}{% assign ll = r.location | append: "" | size %}{% if ll > 0 %}<br><span class="soft">{{ r.location | escape }}</span>{% endif %}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+    {%- endif -%}
+  {%- endfor %}
+
+  <h2 id="education">2. Education</h2>
+  <table class="tbl tbl--cv">
+    <thead><tr><th scope="col">Year</th><th scope="col">Degree</th><th scope="col">Institution</th></tr></thead>
+    <tbody>
+      {%- for e in cv.education %}
+      <tr><td class="nowrap">{{ e.year | escape }}</td><td><strong>{{ e.degree | escape }}</strong>, {{ e.field | escape }}{% assign fl = e.focus | append: "" | size %}{% if fl > 0 %} <span class="soft">({{ e.focus | escape }})</span>{% endif %}</td><td>{{ e.institution | escape }}<br><span class="soft">{{ e.location | escape }}</span></td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+
+  <h2 id="admin">3. Administrative accomplishments</h2>
+  {%- for a in cv.administration %}
+  <h3>{{ a.role | escape }} <span class="soft">({{ a.years | escape }})</span></h3>
+  <ul class="bullets">{% for h in a.highlights %}<li>{{ h | escape }}</li>{% endfor %}</ul>
+  {%- endfor %}
+
+  <h2 id="funding">4. Funding</h2>
+  <table class="tbl tbl--cv tbl--narrow">
+    <thead><tr><th scope="col">Location</th><th scope="col">Funding ($K)</th><th scope="col">Career total ($K)</th></tr></thead>
+    <tbody>{% for r in cv.funding.summary %}<tr><td>{{ r.location | escape }}</td><td>{{ r.funding_k | escape }}</td><td>{{ r.career_total_k | escape }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p class="soft">{{ cv.funding.legend | escape }}</p>
+  {%- for per in periods -%}
+    {%- assign rows = all_grants | where: "period", per -%}
+    {%- if rows.size > 0 %}
+  <h3>{{ per | escape }}</h3>
+  <table class="tbl tbl--cv">
+    <thead><tr><th scope="col">Years</th><th scope="col">Project</th><th scope="col">Sponsor</th><th scope="col">Role</th><th scope="col">$K</th></tr></thead>
+    <tbody data-preview="5">
+      {%- for g in rows %}
+      <tr><td class="nowrap">{{ g.years | escape }}</td><td>{{ g.title | default: g.notes | escape }}</td><td>{{ g.sponsor | escape }}</td><td>{{ g.role | escape }}</td><td class="nowrap">{{ g.amount_k | escape }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+    {%- endif -%}
+  {%- endfor %}
+
+  <h2 id="scholarship">5. Published scholarship and dissemination</h2>
+  <p>Full lists with anchors are on the <a href="{{ '/publications/' | relative_url }}">Publications</a> page.</p>
+  {% include pub-list.html type="book_or_chapter" label="5.1 Peer-reviewed books and chapters" id="cv-books" %}
+  {% include pub-list.html type="journal" label="5.2 Peer-reviewed journal papers" id="cv-journals" %}
+  {% include pub-list.html type="game_or_simulation" label="5.3 Shipped and published games and simulations" id="cv-games" %}
+  {% include pub-list.html type="creative_work" label="5.4 Additional creative works" id="cv-creative" %}
+  {% include pub-list.html type="conference_paper" label="5.5 Peer-reviewed conference papers and extended abstracts" id="cv-conf" %}
+  {% include pub-list.html type="peer_reviewed_abstract_or_talk" label="5.6 Peer-reviewed abstracts, talks, panels, posters, and workshops" id="cv-abstracts" %}
+  {% include pub-list.html type="invited_talk" label="5.7 Invited abstracts, talks, panels, posters, and workshops" id="cv-invited" %}
+  {% include pub-list.html type="sponsor_reviewed_report" label="5.8 Sponsor-reviewed articles and technical reports" id="cv-reports" %}
+  {% include press-list.html kind="popular_press" label="5.9 Popular press" id="cv-press" %}
+  {% include press-list.html kind="news" label="5.10 News and press releases" id="cv-news" %}
+
+  <h2 id="teaching">6. Teaching and course development</h2>
+  <p>Course descriptions, term-by-term history, and abbreviations are on the <a href="{{ '/teaching/' | relative_url }}">Teaching</a> page.</p>
+  {%- assign institutions = cfg.institutions -%}
+  {%- for inst in institutions -%}
+    {%- assign rows = cv.teaching.courses_taught | where: "institution", inst -%}
+    {%- if rows.size > 0 %}
+  <h3>{{ inst | escape }}</h3>
+  <table class="tbl tbl--cv">
+    <thead><tr><th scope="col">Course</th><th scope="col">Title</th><th scope="col">Terms</th></tr></thead>
+    <tbody data-preview="5">{% for r in rows %}<tr><td class="nowrap">{{ r.course | escape }}</td><td>{{ r.title | escape }}</td><td class="nowrap">{{ r.terms | escape }}</td></tr>{% endfor %}</tbody>
+  </table>
+    {%- endif -%}
+  {%- endfor %}
+
+  <h2 id="theses">7. Graduate theses, capstones, and dissertations</h2>
+  <table class="tbl tbl--cv">
+    <thead><tr><th scope="col">Years</th><th scope="col">Student</th><th scope="col">Title</th><th scope="col">Type and role</th></tr></thead>
+    <tbody data-preview="5">
+      {%- for th in all_theses %}
+      <tr><td class="nowrap">{{ th.year | default: th.years | escape }}</td><td>{{ th.student | escape }}</td><td>{{ th.title | escape }}</td><td>{{ th.type | escape }}, {{ th.role | escape }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+
+  <h2 id="service">8. Service and administration</h2>
+  {%- assign scopes = cfg.service_scopes | map: "name" -%}
+  {%- for sc in scopes -%}
+    {%- assign rows = all_service | where: "scope", sc -%}
+    {%- if rows.size > 0 %}
+  <h3>{{ sc | replace: " – ", ": " | escape }}</h3>
+  <ul class="list list--tight list--dated" data-preview="5">
+    {%- for r in rows %}{% include service-item.html r=r %}{% endfor %}
+  </ul>
+    {%- endif -%}
+  {%- endfor %}
+
+  <h2 id="awards">9. Awards and honors</h2>
+  {%- assign awards = cv.awards | sort: "year" | reverse -%}
+  <ul class="list list--hang" data-preview="5">
+    {%- for a in awards %}{% include safe-url.html url=a.link %}<li><span class="list__year">{{ a.year | escape }}</span> {{ a.title | escape }}{% assign nl = a.notes | append: "" | size %}{% if nl > 0 %} <span class="soft">· {{ a.notes | escape }}</span>{% endif %}{% if safe_url != "" %} <a class="award__link" href="{{ safe_url | escape }}">Link</a>{% endif %}</li>{% endfor %}
+  </ul>
+</section>
